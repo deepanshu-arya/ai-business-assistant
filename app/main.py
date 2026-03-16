@@ -1,9 +1,9 @@
 from fastapi import FastAPI, UploadFile, File
-from ai.client import ask_ai
-from ai.prompts import sales_analysis_prompt
-from services.sales_analysis import analyze_sales_data
-from services.insights import generate_business_insights
-from ai.prompts import build_sales_prompt
+from app.ai.client import ask_ai
+from app.ai.prompts import sales_analysis_prompt
+from app.services.sales_analysis import analyze_sales_data
+from app.services.insights import generate_business_insights
+from app.ai.prompts import build_sales_prompt
 
 app = FastAPI(title="AI Business Assistant")
 
@@ -23,7 +23,7 @@ async def upload_sales(file: UploadFile = File(...)):
     }
 
 @app.post("/upload1-sales")
-async def upload_sales(file: UploadFile = File(...)):
+async def upload1_sales(file: UploadFile = File(...)):
 
     result = analyze_sales_data(file.file)
 
@@ -35,7 +35,7 @@ async def upload_sales(file: UploadFile = File(...)):
     }
 
 @app.post("/upload2-sales")
-async def upload_sales(file: UploadFile = File(...)):
+async def upload2_sales(file: UploadFile = File(...)):
 
     result = analyze_sales_data(file.file)
 
